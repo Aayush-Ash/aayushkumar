@@ -26,7 +26,8 @@ export interface Project {
   techStack: string[];
   metrics: { label: string; value: string }[];
   highlights: string[];
-  githubUrl: string;
+  /** Leave out while the repository is private, so visitors never land on a 404. */
+  githubUrl?: string;
   liveUrl?: string;
   previewImage?: string;
   embeddable?: boolean;
@@ -122,7 +123,7 @@ export const PROJECTS: Project[] = [
     ],
     githubUrl: 'https://github.com/Aayush-Ash/katyurijewels',
     liveUrl: 'https://katyurijewels-nu.vercel.app',
-    previewImage: '/assets/previews/katyuri-jewels.jpg',
+    previewImage: 'media/work/katyuri-jewels.webp',
     embeddable: true,
     featured: true,
   },
@@ -155,7 +156,7 @@ export const PROJECTS: Project[] = [
     ],
     githubUrl: 'https://github.com/Aayush-Ash/mugwort',
     liveUrl: 'https://mugwort.vercel.app',
-    previewImage: '/assets/previews/mugwort.jpg',
+    previewImage: 'media/work/mugwort.webp',
     embeddable: true,
     featured: true,
   },
@@ -166,13 +167,13 @@ export const PROJECTS: Project[] = [
     year: '2026',
     category: 'brand',
     categoryLabel: 'Clinical Wellness Brand',
-    tagline: 'Dark emerald luxury clinical nutrition platform for worldwide consultations',
+    tagline: 'Calm clinical nutrition platform for worldwide consultations',
     description:
-      'Refined clinical nutritionist web platform for Lovneet Batra serving PCOS, thyroid, diabetes, gut health, pregnancy, and family care clients worldwide — refactored with unified dark emerald luxury palette, hero hierarchy, pre-launch SEO, and structured FAQs.',
+      'Refined clinical nutritionist web platform for Lovneet Batra serving PCOS, thyroid, diabetes, gut health, pregnancy, and family care clients worldwide — refactored with one unified palette, hero hierarchy, pre-launch SEO, and structured FAQs.',
     problem:
       'Healthcare and nutrition websites routinely overwhelm patients with fragmented forms and cold layouts, suppressing booking confidence for 1-on-1 clinical care.',
     solution:
-      'Unified the entire platform under a calm dark emerald visual system with clean hero hierarchy, WhatsApp/consultation CTAs, OpenGraph SEO, and comprehensive patient FAQs.',
+      'Unified the entire platform under one calm visual system with clean hero hierarchy, WhatsApp/consultation CTAs, OpenGraph SEO, and comprehensive patient FAQs.',
     role: 'Lead frontend refactor — unified theme, hero layout, SEO & FAQ architecture',
     visualType: 'wellness',
     techStack: ['React', 'TypeScript', 'Tailwind CSS', 'Motion', 'Vercel'],
@@ -183,12 +184,12 @@ export const PROJECTS: Project[] = [
     ],
     highlights: [
       'Patient-first specialty routing across PCOS, thyroid, gut health, and family nutrition',
-      'Calm dark emerald visual authority paired with clear consultation CTAs',
+      'Calm visual authority paired with clear consultation CTAs',
       'Complete pre-launch technical SEO, OpenGraph cards, and patient FAQ system',
     ],
     githubUrl: 'https://github.com/Aayush-Ash/my-deitician',
     liveUrl: 'https://my-deitician.vercel.app',
-    previewImage: '/assets/previews/my-deitician.jpg',
+    previewImage: 'media/work/my-deitician.webp',
     embeddable: true,
     featured: true,
   },
@@ -219,9 +220,8 @@ export const PROJECTS: Project[] = [
       'Secure server-side /api/gemini proxy keeping API credentials off the client',
       'Integrated morning briefings, stock intelligence, meeting notes, and call intake',
     ],
-    githubUrl: 'https://github.com/Aayush-Ash/happy-ai',
     liveUrl: 'https://happy-ai-iota.vercel.app',
-    previewImage: '/assets/previews/happy-ai.jpg',
+    previewImage: 'media/work/happy-ai.webp',
     embeddable: false,
     featured: true,
   },
@@ -254,7 +254,7 @@ export const PROJECTS: Project[] = [
     ],
     githubUrl: 'https://github.com/Aayush-Ash/incubr',
     liveUrl: 'https://incubr-six.vercel.app',
-    previewImage: '/assets/previews/incubr-build.jpg',
+    previewImage: 'media/work/incubr-build.webp',
     embeddable: true,
     featured: true,
   },
@@ -287,7 +287,7 @@ export const PROJECTS: Project[] = [
     ],
     githubUrl: 'https://github.com/Aayush-Ash/incubrcrm',
     liveUrl: 'https://incubrcrm.vercel.app',
-    previewImage: '/assets/previews/incubr-crm.jpg',
+    previewImage: 'media/work/incubr-crm.webp',
     embeddable: false,
     featured: false,
   },
@@ -320,7 +320,7 @@ export const PROJECTS: Project[] = [
     ],
     githubUrl: 'https://github.com/Aayush-Ash/AKFIT',
     liveUrl: 'https://akfit.vercel.app',
-    previewImage: '/assets/previews/akfit.jpg',
+    previewImage: 'media/work/akfit.webp',
     embeddable: true,
     featured: false,
   },
@@ -349,11 +349,11 @@ export const PROJECTS: Project[] = [
     highlights: [
       'Procedural Web Audio synthesis with zero pre-recorded MP3 files',
       'Reactive 3D mechanical keycaps with live WPM and accuracy tracking',
-      'Interactive mini synth playable right inside the Craft Lab below',
+      'Interactive mini synth playable in the Craft Lab on the home page',
     ],
     githubUrl: 'https://github.com/Aayush-Ash/sakura-keys',
     liveUrl: 'https://sakura-keys.vercel.app',
-    previewImage: '/assets/previews/sakurakeys.jpg',
+    previewImage: 'media/work/sakurakeys.webp',
     embeddable: true,
     featured: false,
   },
@@ -385,6 +385,7 @@ export const PROJECTS: Project[] = [
       'Interactive web simulation running live inside the Craft Lab',
     ],
     githubUrl: 'https://github.com/Aayush-Ash/Xtremis',
+    previewImage: 'media/work/xtremis.webp',
     featured: false,
   },
   {
@@ -416,11 +417,16 @@ export const PROJECTS: Project[] = [
     ],
     githubUrl: 'https://github.com/Aayush-Ash/Mojito',
     liveUrl: 'https://mojito-kohl-one.vercel.app',
-    previewImage: '/assets/previews/mojito.jpg',
+    previewImage: 'media/work/mojito.webp',
     embeddable: true,
     featured: false,
   },
 ];
+
+/** The builds that rise out of the river, in order. Everything else waits behind "See more projects". */
+const ON_THE_RIVER = ['incubr-build', 'xtremis', 'my-deitician', 'katyuri-jewels', 'mugwort'];
+export const FEATURED = ON_THE_RIVER.map((id) => PROJECTS.find((p) => p.id === id)!);
+export const MORE = PROJECTS.filter((p) => !ON_THE_RIVER.includes(p.id));
 
 export const FIELD_NOTES: FieldNote[] = [
   {
@@ -475,7 +481,7 @@ export const FIELD_NOTES: FieldNote[] = [
         heading: 'Shaping thock & click mathematically',
         paragraphs: [
           'In SakuraKeys, every keystroke spawns a micro-envelope in the Web Audio API: a low-frequency sine/triangle pitch drop for the bottom-out thock paired with a short bandpass-filtered white-noise transient for tactile or clicky switch leaves.',
-          'You can test this exact synthesis engine live in the Craft Lab section above.',
+          'You can test this exact synthesis engine live in the Craft Lab on the home page.',
         ],
       },
     ],
